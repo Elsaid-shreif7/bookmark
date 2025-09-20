@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="interface py-5">
+            <div class="container d-flex flex-column justify-content-center align-items-center">
+                    <h1 class="py-2">Bookmarker</h1>
+            <div class="bookmarker-body w-100 mt-4 p-3 py-4  d-flex flex-column justify-content-center align-items-center gap-4">
+                <div class="item"></div>
+                <h2 class="fw-bolder">
+                    <i class="fa-solid fa-bookmark first"></i>
+                    Bookmark your favorite sites
+                    <i class="fa-solid fa-bookmark second"></i>
+                </h2>
+                <div class="site-name w-100 d-flex flex-column justify-content-center ">
+                    <label for="BookmarkName" class="pb-2 fw-bolder">
+                        <i class="fa-solid fa-book-bookmark pe-2"></i>
+                        Site Name
+                    </label>
+                    <input oninput="validInput(this)" id="BookmarkName" type="text" class="form-control" placeholder="Bookmark Name" required/>
+                    <div class="alert alert-danger mt-1 p-2 d-none">the website name is in correct it must start with capital letter </div>
+                </div>
+                <div class="site-url w-100  d-flex flex-column justify-content-center ">
+                    <label for="BookmarkURL" class="pb-2 fw-bolder">
+                        <i class="fa-solid fa-link pe-2"></i>
+                        Site URL
+                    </label>
+                    <input oninput="validInput(this)" id="BookmarkURL" type="url" class="form-control" placeholder="Website URL" required/>
+                    <div class="alert alert-danger mt-1 p-2 d-none">the website name is in correct it must start with www and ends with .com </div>
+
+                </div>
+                <button onclick="addItem(event)" class="btn btn-danger px-5 fw-bold" id="submitBtn">Submit</button>
+                <div class="item"></div>
+            </div>
+            <table class="table mx-auto text-center mt-4 bg-light">
+                <thead>
+                    <tr>
+                        <th class="text-capitalize">index</th>
+                        <th class="text-capitalize">website name</th>
+                        <th class="text-capitalize">visit</th>
+                        <th class="text-capitalize">delete</th>
+                    </tr>
+                </thead>
+                <tbody id="rowData">
+                </tbody>
+            </table>
+            </div>
+    </main>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
